@@ -20,7 +20,7 @@ import { FichaDoFilme } from "./components/FichaDoFilme";
 import { FilmeCard } from "./components/FilmeCard";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
-import { Contador } from "./components/Contador";
+import { Contador, ContadorIngressos } from "./components/Contador";
 
 
 // function App () {
@@ -40,7 +40,7 @@ function App(){
   return (
   <>
   <Navbar />
-  <Contador/>
+
     <Home/>
     
   
