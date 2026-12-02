@@ -40,8 +40,7 @@ function App(){
   return (
   <>
   <Navbar />
-
-    <Home/>
+     <Home/>
     
   
   {/* <Saudacao nome="Lucas" idade={25}/>

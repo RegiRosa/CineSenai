@@ -3,13 +3,25 @@
 // 3. Use a própria string como `key` de cada `<li>`.
 // 4. Agora repita um gênero no array (dois "Drama") e abra o console (F12).
 
-const generos = ['Acao', 'Drama', 'Comédia']
+// const generos = ['Acao', 'Drama', 'Comédia']
+// export const Teste = () => {
+//     return (
+//         <ul>
+//             {generos.map ((genero) => 
+//                 <li key={genero}>{genero}</li>
+//             )}
+//         </ul>
+//     );
+// }
+
+import { useEffect, useState } from "react";
+
 export const Teste = () => {
-    return (
-        <ul>
-            {generos.map ((genero) => 
-                <li key={genero}>{genero}</li>
-            )}
-        </ul>
-    );
+    const [contagem, setContagem] = useState(0);
+
+    useEffect(() => {
+        console.log('Efeito rodou! contagem=', contagem);
+    }, []);
+
+    return <button onClick={() => setContagem(contagem + 1)}>Cliques: {contagem}</button>;
 }
