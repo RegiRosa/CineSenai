@@ -1,6 +1,9 @@
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
-import { useEffect, useState, useState} from "react";
+import { useEffect, useState} from "react";
+//identifica a alteracao e carrega a página quando cadastro algo novo(usestate) --- 
+//useEffect carrega as informacoes na pagina, tipo abri os filmes por exemplo ja tem que aparecer.
+import {api} from "../services/api";
 
 const GENERO_LABELS = {
   ACAO: "Acao",
@@ -22,17 +25,48 @@ const GENERO_LABELS = {
 
 export const Home = () => {
 
+  const [filmes, setFilmes] = useState([]);//primeiro a variavel e depois a funcao [filmes, setFilmes] sempre desse jeito no react
+  //nao uso mais filme = duna por exemplo---- ([]) isso tenho que fazer porque e uma lista de filmes
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState('');//('') aqui deixo vazio pq é onde que vem o erro// nome, funcao que muda e valor inicial
+  // o use state é composto
+  const carregarFilmes = async () => {
+    //async vou usar para uma situacao que pode demorar, se náo coloca-lo pode algo atropelar.. enquanto esta carregando os
+    //filmes peco para o codigo "esperar"
+    setLoading(true);//mostraria no html q esta carregando
+    setErro('');// é como se limpasse o erro aqui
+  
+
+  //try(Tentar)/ Cath(Pegar)
+  try {
+    const data = await api.filmes.listar();
+    setFilmes(data)
+    
+
+  } catch (err) {
+    setErro('Erro ao carregar catálogo de filmes')
+
+  }
+
+  finally {
+    setLoading(false)//aqui peco para ele parar de carregar
+  }
+
+};
+
+//Ao carregar a pagina carregue os filmes
+//Funcao (diz o que fazer)
+//Array de dependencias, quando ele vai rodar [] se coloco por exemplo o colchet, nele eu coloco o momento
+useEffect(
+  () => {carregarFilmes()},
+  []
+);
+
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("");
   const [activeIndex, setActiveIndex] = useState (0);
 
-  const [filmes, setFilmes] = useState([]);
-
-  useEffect(() => {
-    fetch("/api/filmes")
-    .then((resposta) => resposta.json())
-    .then((dados) => setFilmes(dados));
-  }, []);
+  
 
   const featuredMovies = filmes.slice(0, 5);
   const featuredMovie = featuredMovies[activeIndex];
@@ -49,7 +83,7 @@ export const Home = () => {
   return (
     <div className="container">
 
-      {featuredMovies && (
+      {/* {featuredMovies && (
         <div
         className="featured-banner"
         key={featuredMovies.id}
@@ -77,7 +111,7 @@ export const Home = () => {
 
 
         </div>
-      )}
+      )} */}
       <div className="page-header catalog-header">
         <h2 className="catalog-title">Nosso catalogo</h2>
 
