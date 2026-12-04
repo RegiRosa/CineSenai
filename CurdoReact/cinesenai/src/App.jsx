@@ -14,38 +14,33 @@
 // }
 
 // export default App;
-
-import { CartaoDeVisita } from "./components/CartaoDeVisita";
-import { FichaDoFilme } from "./components/FichaDoFilme";
-import { FilmeCard } from "./components/FilmeCard";
+import { BrowserRouter, Routes, Route} from "react-router-dom";
 import { Navbar } from "./components/Navbar";
-import { Home } from "./pages/Home";
-import { Contador, ContadorIngressos } from "./components/Contador";
+import {Home} from "./pages/Home";
+import {Rodape} from "./components/Rodape";
+import DetalheFilme from "./pages/DetalheFilme";
+import Login from "./pages/Login";
 
-
-// function App () {
-//   return (
-//     <>
-//     <h1>CineSenai</h1>
-//     <Rodape />
-//     </>
-//   );
-// }
 
 // export default App; //main recebe essa informação
 
-//div meu container principal, não preciso do fragmento
-
 function App(){
   return (
-  <>
+ 
+  <BrowserRouter>
   <Navbar />
-     <Home/>
+
+  <Routes>
+    <Route path="/" element={<Home/>} />
+    <Route path="/filmes/:id" element={<DetalheFilme/>}/>
+    <Route path="*" element={<Home/>}/>
+    <Route path="login" element={<Login/>}/>
+
+  </Routes>
+
+  <Rodape />
+  </BrowserRouter>
     
-  
-  {/* <Saudacao nome="Lucas" idade={25}/>
-  <Saudacao nome="Ana"idade={20}/> */}
-  </>
   );
 
 }

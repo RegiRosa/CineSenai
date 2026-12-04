@@ -1,4 +1,7 @@
+import { Link } from "react-router-dom";
+
 export const FilmeCard = ({
+  id,
   titulo,
   genero,
   duracaoMinutos,
@@ -36,7 +39,7 @@ export const FilmeCard = ({
         <p className="movie-description">{descricao}</p>
         <div className="movie-meta movie-meta--bottom">
           <span>{duracaoMinutos}</span>
-          <span className="movie-details-link">Ver etalhes &gt;</span>
+          <Link to={`/filmes/${id}`}className="movie-details-link">Ver Detalhes &gt;</Link>
         </div>
       </div>
     </div>
