@@ -20,6 +20,9 @@ import {Home} from "./pages/Home";
 import {Rodape} from "./components/Rodape";
 import DetalheFilme from "./pages/DetalheFilme";
 import Login from "./pages/Login";
+import { AuthProvider } from "./context/AuthContext";
+import {Sessoes} from "./pages/Sessoes";
+
 
 
 // export default App; //main recebe essa informação
@@ -28,22 +31,20 @@ function App(){
   return (
  
   <BrowserRouter>
-  <Navbar />
+  <AuthProvider>
+      <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/filmes/:id" element={<DetalheFilme />} />
+          <Route path="*" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/sessoes" element={<Sessoes />} />
 
-  <Routes>
-    <Route path="/" element={<Home/>} />
-    <Route path="/filmes/:id" element={<DetalheFilme/>}/>
-    <Route path="*" element={<Home/>}/>
-    <Route path="login" element={<Login/>}/>
+        </Routes>
 
-  </Routes>
-
-  <Rodape />
-  </BrowserRouter>
-    
+    <Rodape />
+      </AuthProvider>
+    </BrowserRouter>
   );
-
 }
 
 export default App;
-
